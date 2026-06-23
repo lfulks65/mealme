@@ -9,3 +9,6 @@ export type { RecipeBrowseScreenProps } from './RecipeBrowseScreen';
 
 export { RecipeFilterModal } from './RecipeFilterModal';
 export type { RecipeFilterModalProps } from './RecipeFilterModal';
+
+export { RecipeDiscoveryScreen } from './RecipeDiscoveryScreen';
+export type { RecipeDiscoveryScreenProps } from './RecipeDiscoveryScreen';
