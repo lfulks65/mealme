@@ -186,3 +186,39 @@ async function getPopularFallback(
   const recipes = (data ?? []) as RecipeFull[];
   return attachRelations(recipes);
 }
+
+// ── Interaction Tracking ──────────────────────────────────────────────────────
+
+/**
+ * Track a recipe interaction (view, save, favorite, or cook).
+ *
+ * Upserts into the recipe_interactions table. The UNIQUE constraint on
+ * (family_id, recipe_id, interaction_type) means duplicate inserts will
+ * simply update the created_at timestamp.
+ */
+export async function trackRecipeInteraction(
+  familyId: string,
+  recipeId: string,
+  interactionType: 'view' | 'save' | 'favorite' | 'cook',
+): Promise<void> {
+  const sb = getSupabaseClient();
+
+  const { error } = await sb
+    .from('recipe_interactions')
+    .upsert(
+      {
+        family_id: familyId,
+        recipe_id: recipeId,
+        interaction_type: interactionType,
+      },
+      {
+        onConflict: 'family_id,recipe_id,interaction_type',
+        ignoreDuplicates: false,
+      },
+    );
+
+  if (error) {
+    // Log but don't throw — interaction tracking is fire-and-forget
+    console.error('Failed to track recipe interaction:', error);
+  }
+}

@@ -25,6 +25,10 @@ export default function MainLayout() {
         options={{ title: 'MealMe', headerShown: false }}
       />
       <Stack.Screen
+        name="discovery"
+        options={{ title: 'Discover' }}
+      />
+      <Stack.Screen
         name="families/index"
         options={{ title: 'Families' }}
       />
